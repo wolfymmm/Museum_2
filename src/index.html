@@ -6,14 +6,207 @@
       name="viewport"
       content="width=device-width, initial-scale=1.0"
     />
-    <title>Title</title>
+    <title>NAMU</title>
+    <link
+      rel="icon"
+      href="./images/logo.svg"
+      type="image/x-icon"
+    />
     <link
       rel="stylesheet"
       href="./styles/main.scss"
     />
+    <link
+      rel="preconnect"
+      href="https://fonts.googleapis.com"
+    />
+    <link
+      rel="preconnect"
+      href="https://fonts.gstatic.com"
+      crossorigin="anonymous"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="preconnect"
+      href="https://fonts.googleapis.com"
+    />
+    <link
+      rel="preconnect"
+      href="https://fonts.gstatic.com"
+      crossorigin="anonymous"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet"
+    />
+    <script
+      src="./scripts/main.js"
+      defer
+    ></script>
   </head>
-  <body>
-    <h1>Hello Mate Academy</h1>
-    <script src="scripts/main.js"></script>
+  <body class="page__body">
+    <!-- HEADER -->
+    <header
+      class="header"
+      id="header"
+    >
+      <div class="container">
+        <div class="top-bar">
+          <a
+            href="#"
+            class="top-bar__logo"
+          >
+            <img
+              src="images/logo.svg"
+              alt="Logo"
+            />
+          </a>
+          <div class="top-bar__icons">
+            <!-- Бургер -->
+            <a
+              class="icon icon--menu"
+              onclick="openNav()"
+            ></a>
+            <div class="lang-wrapper">
+              <a
+                href="#"
+                class="icon icon--lang"
+              ></a>
+              <a
+                href="#"
+                class="icon icon--dropdown"
+              ></a>
+              <ul class="lang-dropdown">
+                <li><a href="#">UA</a></li>
+                <li><a href="#">EN</a></li>
+                <li><a href="#">PL</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- MENU OVERLAY -->
+    <div
+      id="menu"
+      class="overlay"
+    >
+      <!-- Close button -->
+      <a
+        href="javascript:void(0)"
+        class="closebtn"
+        onclick="closeNav()"
+      >
+        <img
+          src="images/close.svg"
+          alt="close"
+        />
+      </a>
+
+      <!-- Overlay content -->
+      <div class="overlay-content">
+        <a
+          href="#recommended"
+          onclick="closeNav()"
+        >
+          Recommended
+        </a>
+        <a
+          href="#categories"
+          onclick="closeNav()"
+        >
+          Categories
+        </a>
+        <a
+          href="#about"
+          onclick="closeNav()"
+        >
+          About Us
+        </a>
+        <a
+          href="#footer"
+          onclick="closeNav()"
+        >
+          Contact Us
+        </a>
+        <a
+          href="tel:+123455555555"
+          onclick="closeNav()"
+        >
+          +1 234 5555-55-55
+        </a>
+        <a
+          href="tel:+123455555555"
+          onclick="closeNav()"
+        >
+          Call to order
+        </a>
+      </div>
+    </div>
+
+    <section class="first_page">
+      <div class="container">
+        <div class="left">
+          <div class="additional_text">10 серпня - 10 листопада</div>
+          <h1>
+            Мистецтво
+            <br />
+            ХІХ - ХХ ст.
+          </h1>
+          <div class="main_text">
+            Внесок українських митців у світову культуру 19-20ст
+          </div>
+          <button class="colorful">Купити квиток</button>
+          <div class="line-text">
+            <span>10.08 - 10.10</span>
+            <div class="line"></div>
+          </div>
+        </div>
+        <div class="right">
+          <img
+            src="images/girl.png"
+            alt="fisrt girl"
+          />
+        </div>
+      </div>
+    </section>
+    <section class="actual_exhibition">
+      <div class="container">
+        <h3>Актуальні виставки</h3>
+        <button class="no-colorful">Архів виставок</button>
+        <div class="exhibitions">
+          <div class="exhibitions__exhibition">
+            <img
+              src="images/exhibition_1.png"
+              alt="exhibition_1"
+            />
+            <div class="additional_text">11.07 - 22.09</div>
+            <h4>Кураторська виставка “Ангели”</h4>
+            <p>
+              Виставковий проект «Ангели» – знакова подія для української
+              культури і водночас наймасштабніший...
+            </p>
+            <button class="colorful">Купити квиток</button>
+          </div>
+          <div class="exhibitions__exhibition">
+            <img
+              src="images/exhibition_2.png"
+              alt="exhibition_2"
+            />
+            <div class="additional_text">11.07 - 22.09</div>
+            <h4>Кураторська виставка “Ангели”</h4>
+            <p>
+              Виставковий проект «Ангели» – знакова подія для української
+              культури і водночас наймасштабніший...
+            </p>
+            <button class="colorful">Купити квиток</button>
+          </div>
+        </div>
+      </div>
+    </section>
   </body>
 </html>

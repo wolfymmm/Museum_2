@@ -1,0 +1,119 @@
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background-color: $color-background;
+  box-sizing: border-box;
+  z-index: 1100;
+}
+
+.top-bar {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 26px 0;
+
+  .lang-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 4px; // відстань між мовою та стрілкою
+    position: relative;
+
+    @include mobile {
+      display: none;
+    }
+  }
+
+  &__icons {
+    grid-column: 11 / -1;
+    display: flex;
+    gap: 32px;
+    align-items: center;
+
+    .icon {
+      display: inline-block;
+      cursor: pointer;
+      background-size: contain;
+      background-position: center;
+      background-repeat: no-repeat;
+      transition: all 0.3s ease;
+      position: relative;
+
+      &.icon--menu {
+        width: 32px;
+        height: 32px;
+        background-image: url('../images/menu.svg');
+
+        &:hover {
+          transform: scale(1.1);
+        }
+      }
+
+      &.icon--lang {
+        width: 32px;
+        height: 32px;
+        background-image: url('../images/lang.svg');
+
+        @include mobile {
+          display: none;
+        }
+      }
+
+      &.icon--dropdown {
+        width: 11px; // втричі менша
+        height: 11px;
+        background-image: url('../images/dropdown.svg');
+        transition: transform 0.3s ease;
+
+        @include mobile {
+          display: none;
+        }
+      }
+    }
+
+    .lang-dropdown {
+      display: none;
+      position: absolute;
+      top: 40px;
+      left: 0;
+      background: #fff;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      list-style: none;
+      padding: 8px 0;
+      min-width: 60px;
+      z-index: 10;
+
+      @include mobile {
+        display: none;
+      }
+
+      li {
+        padding: 5px 12px;
+
+        a {
+          text-decoration: none;
+          color: #000;
+          font-size: 14px;
+
+          &:hover {
+            color: #3f5252;
+            font-weight: bold;
+          }
+        }
+      }
+    }
+
+    // Показати меню при наведенні на будь-яку іконку
+    .icon--lang:hover ~ .lang-dropdown,
+    .icon--dropdown:hover ~ .lang-dropdown {
+      display: block;
+
+      .icon--dropdown {
+        transform: rotate(180deg); // повернення стрілки
+      }
+    }
+  }
+}

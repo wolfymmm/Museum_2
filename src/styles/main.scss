@@ -1,7 +1,44 @@
-@import 'utils';
+@import 'utils/mixins';
+@import 'variables';
 @import 'fonts';
-@import 'typography';
+@import 'utils';
+@import 'header';
+@import 'first_page';
+@import 'menu';
 
+html,
 body {
-  background: $c-gray;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+.container {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 30px;
+  width: 100%; // займає всю ширину
+  max-width: 1280px; // обмеження тільки для великих екранів
+  margin: 0 auto; // центрування (на великих екранах)
+  padding: 0 55px; // внутрішні відступи
+  box-sizing: border-box;
+
+  @include tablet {
+    grid-template-columns: repeat(6, 1fr);
+    max-width: 100%; // ❗ прибирає штучне звуження
+    padding: 0 39px; // внутрішні бокові відступи
+    margin: 0 auto; // ❗ прибирає margin 0 39px
+    gap: 30px;
+  }
+
+  @include mobile {
+    grid-template-columns: repeat(2, 1fr);
+    max-width: 100%;
+    padding: 0 20px;
+    margin: 0 auto;
+    gap: 20px;
+  }
 }

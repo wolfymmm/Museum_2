@@ -1,0 +1,58 @@
+.overlay {
+  height: 100%;
+  width: 0;
+  position: fixed;
+  z-index: 1000; /* менше, ніж у header */
+  left: 0;
+  top: 0;
+  padding-top: 80px; /* відступ зверху = висота header */
+  background-color: $color-background;
+  overflow-x: hidden;
+  transition: 0.5s;
+}
+
+.overlay-content {
+  position: relative;
+  top: 25%;
+  width: 100%;
+  text-align: center;
+  margin-top: 30px;
+}
+
+.overlay a {
+  padding: 8px;
+  text-decoration: none;
+  font-size: 32px;
+  color: #fff;
+  display: block;
+  transition: 0.3s;
+  font-family: Raleway, sans-serif;
+}
+
+.overlay a:hover,
+.overlay a:focus {
+  color: #f1f1f1;
+}
+
+.overlay .closebtn {
+  position: absolute;
+  top: 20px;
+  right: 30px;
+  cursor: pointer;
+  display: inline-block;
+}
+
+.overlay .closebtn img {
+  width: 32px;
+  height: 32px;
+}
+
+@media screen and (max-height: 450px) {
+  .overlay a {
+    font-size: 20px;
+  }
+  .overlay .closebtn img {
+    width: 24px;
+    height: 24px;
+  }
+}
